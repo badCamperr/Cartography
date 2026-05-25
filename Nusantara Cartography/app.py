@@ -4,6 +4,11 @@ import numpy as np
 import pickle
 import os
 
+# Tambahkan ini di bagian atas app.py
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "model_kmeans_nusantara.pkl")
+DATA_PATH  = os.path.join(BASE_DIR, "hasil_clustering_wilayah_final.csv")
+
 # 1. KONFIGURASI HALAMAN & TEMA DASHBOARD
 st.set_page_config(
     page_title="Nusantara Cartography Deployment Panel",
@@ -24,9 +29,6 @@ st.markdown("""
 st.markdown('<div class="main-title">🗺️ Nusantara Cartography: Panel Deployment Utama</div>', unsafe_allow_html=True)
 st.markdown('<div class="sub-title">Implementasi Model K-Means Clustering untuk Segmentasi Regional Ekonomi Digital Indonesia (Mata Kuliah: Proyek Data Mining - ST167)</div>', unsafe_allow_html=True)
 
-# 2. LOAD ARTIFAK SESUAI STRUKTUR FILE ASLI DI VS CODE KAMU
-MODEL_PATH = "model_kmeans_nusantara.pkl"
-DATA_PATH = "hasil_clustering_wilayah_final.csv"
 
 @st.cache_resource
 def load_data_mining_artifacts():
